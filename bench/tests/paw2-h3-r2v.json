@@ -1,0 +1,552 @@
+[
+ {
+  "name": "beat01",
+  "seed": 8,
+  "workflow": "video_minimax_h3_r2v",
+  "refs": [
+   "out/refs2/white.png",
+   "out/refs2/mrs.png",
+   "out/refs2/herbert.png",
+   "out/refs2/paw.png",
+   "out/refs2/dining.png"
+  ],
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "Boolean (Enable Lightning LoRA)",
+    "value",
+    true
+   ],
+   [
+    "Float (Duration)",
+    "value",
+    5.51
+   ],
+   [
+    "Input Text (Prompt)",
+    "value",
+    "2D hand-drawn animated film in the manner of a gothic storybook: confident clean ink outlines, cel-shaded colour over painted gouache textures, richly detailed backgrounds, clear morning sunlight that turns cold and grey as the day darkens, deep soft shadows, fluid full animation at 24 frames. England, 1902.\n\nsubject_definitions:\n<Picture 1> is Mr White: a thin man of sixty with a bald crown, grey hair at the sides, a long grey moustache and small round spectacles, in a dark green knitted cardigan over a white collarless shirt, brown trousers and slippers.\n<Picture 2> is Mrs White: a small gentle woman of fifty-eight with grey hair in a neat bun, in a dark green dress with a white knitted shawl over her shoulders.\n<Picture 3> is Herbert: a tall cheerful young man of twenty-two with tousled chestnut hair, clean-shaven, in a white shirt with rolled sleeves, a mustard waistcoat and dark trousers.\n<Picture 4> is the thing, the monkey's paw: a small mummified monkey's paw no bigger than a child's hand, dark brown and shrivelled, with thin curled fingers and black nails.\n<Picture 5> is the place, the dining room: a small Victorian dining room in bright morning sun: a table laid for breakfast with a white cloth in the middle, a dark wooden sideboard against the back wall, a tall window on the left looking out on a garden path and a wooden gate, faded patterned wallpaper, a door to the hall on the right.\n\nScene overview: A bright morning after the stormy night; the fear has gone. Everyone and everything looks as in the pictures.\n\nStoryboard:\n[0.0s-5.5s] Shot 1: the family sits at breakfast in the sunny dining room; Mr White points his teaspoon at the monkey's paw lying on the sideboard behind them and laughs, Herbert laughs with him, Mrs White smiles and shakes her head.\n\nAudio: birdsong, a teaspoon on china, a clock ticking. No speech, no narration, no singing and no music.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "beat02",
+  "seed": 9,
+  "workflow": "video_minimax_h3_r2v",
+  "refs": [
+   "out/refs2/paw.png",
+   "out/refs2/dining.png"
+  ],
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "Boolean (Enable Lightning LoRA)",
+    "value",
+    true
+   ],
+   [
+    "Float (Duration)",
+    "value",
+    5.55
+   ],
+   [
+    "Input Text (Prompt)",
+    "value",
+    "2D hand-drawn animated film in the manner of a gothic storybook: confident clean ink outlines, cel-shaded colour over painted gouache textures, richly detailed backgrounds, clear morning sunlight that turns cold and grey as the day darkens, deep soft shadows, fluid full animation at 24 frames. England, 1902.\n\nsubject_definitions:\n<Picture 1> is the thing, the monkey's paw: a small mummified monkey's paw no bigger than a child's hand, dark brown and shrivelled, with thin curled fingers and black nails.\n<Picture 2> is the place, the dining room: a small Victorian dining room in bright morning sun: a table laid for breakfast with a white cloth in the middle, a dark wooden sideboard against the back wall, a tall window on the left looking out on a garden path and a wooden gate, faded patterned wallpaper, a door to the hall on the right.\n\nScene overview: Two wishes are left. Everyone and everything looks as in the pictures.\n\nStoryboard:\n[0.0s-5.5s] Shot 1: close-up on the dark sideboard in a shaft of sunlight: the monkey's paw lies still, and beside it two gold coins glint; the camera slowly pushes in, dust drifting in the light.\n\nAudio: a clock ticking, faint birdsong. No speech, no narration, no singing and no music.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "beat03",
+  "seed": 10,
+  "workflow": "video_minimax_h3_r2v",
+  "refs": [
+   "out/refs2/herbert.png",
+   "out/refs2/white.png",
+   "out/refs2/mrs.png",
+   "out/refs2/dining.png"
+  ],
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "Boolean (Enable Lightning LoRA)",
+    "value",
+    true
+   ],
+   [
+    "Float (Duration)",
+    "value",
+    5.51
+   ],
+   [
+    "Input Text (Prompt)",
+    "value",
+    "2D hand-drawn animated film in the manner of a gothic storybook: confident clean ink outlines, cel-shaded colour over painted gouache textures, richly detailed backgrounds, clear morning sunlight that turns cold and grey as the day darkens, deep soft shadows, fluid full animation at 24 frames. England, 1902.\n\nsubject_definitions:\n<Picture 1> is Herbert: a tall cheerful young man of twenty-two with tousled chestnut hair, clean-shaven, in a white shirt with rolled sleeves, a mustard waistcoat and dark trousers.\n<Picture 2> is Mr White: a thin man of sixty with a bald crown, grey hair at the sides, a long grey moustache and small round spectacles, in a dark green knitted cardigan over a white collarless shirt, brown trousers and slippers.\n<Picture 3> is Mrs White: a small gentle woman of fifty-eight with grey hair in a neat bun, in a dark green dress with a white knitted shawl over her shoulders.\n<Picture 4> is the place, the dining room: a small Victorian dining room in bright morning sun: a table laid for breakfast with a white cloth in the middle, a dark wooden sideboard against the back wall, a tall window on the left looking out on a garden path and a wooden gate, faded patterned wallpaper, a door to the hall on the right.\n\nScene overview: The son leaves for work at the factory. Everyone and everything looks as in the pictures.\n\nStoryboard:\n[0.0s-2.8s] Shot 1: Herbert stands up from the table, puts on a flat cap and says something with a cheeky grin, rubbing thumb and fingers together.\n[2.8s-5.5s] Shot 2: in the doorway to the hall Herbert turns, waves his hand and goes out; Mr White and Mrs White wave after him from the table.\n\nAudio: a chair scraping, footsteps, a door closing, birdsong. No speech, no narration, no singing and no music.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "beat04",
+  "seed": 11,
+  "workflow": "video_minimax_h3_r2v",
+  "refs": [
+   "out/refs2/mrs.png",
+   "out/refs2/clerk.png",
+   "out/refs2/dining.png"
+  ],
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "Boolean (Enable Lightning LoRA)",
+    "value",
+    true
+   ],
+   [
+    "Float (Duration)",
+    "value",
+    5.95
+   ],
+   [
+    "Input Text (Prompt)",
+    "value",
+    "2D hand-drawn animated film in the manner of a gothic storybook: confident clean ink outlines, cel-shaded colour over painted gouache textures, richly detailed backgrounds, clear morning sunlight that turns cold and grey as the day darkens, deep soft shadows, fluid full animation at 24 frames. England, 1902.\n\nsubject_definitions:\n<Picture 1> is Mrs White: a small gentle woman of fifty-eight with grey hair in a neat bun, in a dark green dress with a white knitted shawl over her shoulders.\n<Picture 2> is the man from the factory: a pale thin man of forty with slick dark hair, in a black suit and black tie, holding a black bowler hat in both hands.\n<Picture 3> is the place, the dining room: a small Victorian dining room in bright morning sun: a table laid for breakfast with a white cloth in the middle, a dark wooden sideboard against the back wall, a tall window on the left looking out on a garden path and a wooden gate, faded patterned wallpaper, a door to the hall on the right.\n\nScene overview: Afternoon. A stranger hesitates at the gate. Everyone and everything looks as in the pictures.\n\nStoryboard:\n[0.0s-2.4s] Shot 1: Mrs White stands at the tall window with a dish towel in her hands and looks out, frowning.\n[2.4s-6.0s] Shot 2: seen through the window: the man from the factory stands at the garden gate in his black suit, puts his hand on the latch, steps back, walks away a few steps and comes back again.\n\nAudio: a clock ticking, wind, a gate latch rattling. No speech, no narration, no singing and no music.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "beat05",
+  "seed": 12,
+  "workflow": "video_minimax_h3_r2v",
+  "refs": [
+   "out/refs2/clerk.png",
+   "out/refs2/white.png",
+   "out/refs2/mrs.png",
+   "out/refs2/dining.png"
+  ],
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "Boolean (Enable Lightning LoRA)",
+    "value",
+    true
+   ],
+   [
+    "Float (Duration)",
+    "value",
+    7.03
+   ],
+   [
+    "Input Text (Prompt)",
+    "value",
+    "2D hand-drawn animated film in the manner of a gothic storybook: confident clean ink outlines, cel-shaded colour over painted gouache textures, richly detailed backgrounds, clear morning sunlight that turns cold and grey as the day darkens, deep soft shadows, fluid full animation at 24 frames. England, 1902.\n\nsubject_definitions:\n<Picture 1> is the man from the factory: a pale thin man of forty with slick dark hair, in a black suit and black tie, holding a black bowler hat in both hands.\n<Picture 2> is Mr White: a thin man of sixty with a bald crown, grey hair at the sides, a long grey moustache and small round spectacles, in a dark green knitted cardigan over a white collarless shirt, brown trousers and slippers.\n<Picture 3> is Mrs White: a small gentle woman of fifty-eight with grey hair in a neat bun, in a dark green dress with a white knitted shawl over her shoulders.\n<Picture 4> is the place, the dining room: a small Victorian dining room in bright morning sun: a table laid for breakfast with a white cloth in the middle, a dark wooden sideboard against the back wall, a tall window on the left looking out on a garden path and a wooden gate, faded patterned wallpaper, a door to the hall on the right.\n\nScene overview: He comes in at last. Everyone and everything looks as in the pictures.\n\nStoryboard:\n[0.0s-7.0s] Shot 1: the man from the factory stands just inside the dining room door, turning his bowler hat round and round in his hands and looking at the floor; Mr White and Mrs White rise slowly from the table and stare at him.\n\nAudio: a door opening, slow footsteps, a clock ticking. No speech, no narration, no singing and no music.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "beat06",
+  "seed": 13,
+  "workflow": "video_minimax_h3_r2v",
+  "refs": [
+   "out/refs2/clerk.png",
+   "out/refs2/mrs.png",
+   "out/refs2/dining.png"
+  ],
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "Boolean (Enable Lightning LoRA)",
+    "value",
+    true
+   ],
+   [
+    "Float (Duration)",
+    "value",
+    5.0
+   ],
+   [
+    "Input Text (Prompt)",
+    "value",
+    "2D hand-drawn animated film in the manner of a gothic storybook: confident clean ink outlines, cel-shaded colour over painted gouache textures, richly detailed backgrounds, clear morning sunlight that turns cold and grey as the day darkens, deep soft shadows, fluid full animation at 24 frames. England, 1902.\n\nsubject_definitions:\n<Picture 1> is the man from the factory: a pale thin man of forty with slick dark hair, in a black suit and black tie, holding a black bowler hat in both hands.\n<Picture 2> is Mrs White: a small gentle woman of fifty-eight with grey hair in a neat bun, in a dark green dress with a white knitted shawl over her shoulders.\n<Picture 3> is the place, the dining room: a small Victorian dining room in bright morning sun: a table laid for breakfast with a white cloth in the middle, a dark wooden sideboard against the back wall, a tall window on the left looking out on a garden path and a wooden gate, faded patterned wallpaper, a door to the hall on the right.\n\nScene overview: The news. Everyone and everything looks as in the pictures.\n\nStoryboard:\n[0.0s-2.8s] Shot 1: close-up of the pale face of the man from the factory: he speaks a few quiet words and lowers his eyes.\n[2.8s-5.0s] Shot 2: close-up of Mrs White: her hand flies to her mouth, her eyes fill with tears.\n\nAudio: a clock ticking, a sharp breath. No speech, no narration, no singing and no music.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "beat07",
+  "seed": 14,
+  "workflow": "video_minimax_h3_r2v",
+  "refs": [
+   "out/refs2/mrs.png",
+   "out/refs2/white.png",
+   "out/refs2/dining.png"
+  ],
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "Boolean (Enable Lightning LoRA)",
+    "value",
+    true
+   ],
+   [
+    "Float (Duration)",
+    "value",
+    6.63
+   ],
+   [
+    "Input Text (Prompt)",
+    "value",
+    "2D hand-drawn animated film in the manner of a gothic storybook: confident clean ink outlines, cel-shaded colour over painted gouache textures, richly detailed backgrounds, clear morning sunlight that turns cold and grey as the day darkens, deep soft shadows, fluid full animation at 24 frames. England, 1902.\n\nsubject_definitions:\n<Picture 1> is Mrs White: a small gentle woman of fifty-eight with grey hair in a neat bun, in a dark green dress with a white knitted shawl over her shoulders.\n<Picture 2> is Mr White: a thin man of sixty with a bald crown, grey hair at the sides, a long grey moustache and small round spectacles, in a dark green knitted cardigan over a white collarless shirt, brown trousers and slippers.\n<Picture 3> is the place, the dining room: a small Victorian dining room in bright morning sun: a table laid for breakfast with a white cloth in the middle, a dark wooden sideboard against the back wall, a tall window on the left looking out on a garden path and a wooden gate, faded patterned wallpaper, a door to the hall on the right.\n\nScene overview: The parents take it in. Everyone and everything looks as in the pictures.\n\nStoryboard:\n[0.0s-3.0s] Shot 1: close-up of two old hands on the white tablecloth: Mrs White's hand seizes Mr White's and grips it hard.\n[3.0s-6.6s] Shot 2: Mr White's face lit by the window, staring out at the garden without blinking, his spectacles catching the grey light.\n\nAudio: a clock ticking, wind against the window. No speech, no narration, no singing and no music.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "beat08",
+  "seed": 15,
+  "workflow": "video_minimax_h3_r2v",
+  "refs": [
+   "out/refs2/clerk.png",
+   "out/refs2/white.png",
+   "out/refs2/mrs.png",
+   "out/refs2/dining.png"
+  ],
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "Boolean (Enable Lightning LoRA)",
+    "value",
+    true
+   ],
+   [
+    "Float (Duration)",
+    "value",
+    6.83
+   ],
+   [
+    "Input Text (Prompt)",
+    "value",
+    "2D hand-drawn animated film in the manner of a gothic storybook: confident clean ink outlines, cel-shaded colour over painted gouache textures, richly detailed backgrounds, clear morning sunlight that turns cold and grey as the day darkens, deep soft shadows, fluid full animation at 24 frames. England, 1902.\n\nsubject_definitions:\n<Picture 1> is the man from the factory: a pale thin man of forty with slick dark hair, in a black suit and black tie, holding a black bowler hat in both hands.\n<Picture 2> is Mr White: a thin man of sixty with a bald crown, grey hair at the sides, a long grey moustache and small round spectacles, in a dark green knitted cardigan over a white collarless shirt, brown trousers and slippers.\n<Picture 3> is Mrs White: a small gentle woman of fifty-eight with grey hair in a neat bun, in a dark green dress with a white knitted shawl over her shoulders.\n<Picture 4> is the place, the dining room: a small Victorian dining room in bright morning sun: a table laid for breakfast with a white cloth in the middle, a dark wooden sideboard against the back wall, a tall window on the left looking out on a garden path and a wooden gate, faded patterned wallpaper, a door to the hall on the right.\n\nScene overview: The firm sends its sympathy. Everyone and everything looks as in the pictures.\n\nStoryboard:\n[0.0s-6.8s] Shot 1: the man from the factory takes a long white envelope from inside his jacket, lays it on the tablecloth and pushes it slowly toward Mr White and Mrs White, who sit frozen and do not touch it.\n\nAudio: paper sliding on cloth, a clock ticking. No speech, no narration, no singing and no music.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "beat09",
+  "seed": 16,
+  "workflow": "video_minimax_h3_r2v",
+  "refs": [
+   "out/refs2/white.png",
+   "out/refs2/dining.png"
+  ],
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "Boolean (Enable Lightning LoRA)",
+    "value",
+    true
+   ],
+   [
+    "Float (Duration)",
+    "value",
+    5.35
+   ],
+   [
+    "Input Text (Prompt)",
+    "value",
+    "2D hand-drawn animated film in the manner of a gothic storybook: confident clean ink outlines, cel-shaded colour over painted gouache textures, richly detailed backgrounds, clear morning sunlight that turns cold and grey as the day darkens, deep soft shadows, fluid full animation at 24 frames. England, 1902.\n\nsubject_definitions:\n<Picture 1> is Mr White: a thin man of sixty with a bald crown, grey hair at the sides, a long grey moustache and small round spectacles, in a dark green knitted cardigan over a white collarless shirt, brown trousers and slippers.\n<Picture 2> is the place, the dining room: a small Victorian dining room in bright morning sun: a table laid for breakfast with a white cloth in the middle, a dark wooden sideboard against the back wall, a tall window on the left looking out on a garden path and a wooden gate, faded patterned wallpaper, a door to the hall on the right.\n\nScene overview: The father asks. Everyone and everything looks as in the pictures.\n\nStoryboard:\n[0.0s-5.3s] Shot 1: close-up of Mr White turning slowly from the window toward the visitor; his lips tremble, he swallows and asks a short question, his eyes wide with dread.\n\nAudio: a clock ticking, a shaky breath. No speech, no narration, no singing and no music.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "beat10",
+  "seed": 17,
+  "workflow": "video_minimax_h3_r2v",
+  "refs": [
+   "out/refs2/clerk.png",
+   "out/refs2/paw.png",
+   "out/refs2/dining.png"
+  ],
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "Boolean (Enable Lightning LoRA)",
+    "value",
+    true
+   ],
+   [
+    "Float (Duration)",
+    "value",
+    6.11
+   ],
+   [
+    "Input Text (Prompt)",
+    "value",
+    "2D hand-drawn animated film in the manner of a gothic storybook: confident clean ink outlines, cel-shaded colour over painted gouache textures, richly detailed backgrounds, clear morning sunlight that turns cold and grey as the day darkens, deep soft shadows, fluid full animation at 24 frames. England, 1902.\n\nsubject_definitions:\n<Picture 1> is the man from the factory: a pale thin man of forty with slick dark hair, in a black suit and black tie, holding a black bowler hat in both hands.\n<Picture 2> is the thing, the monkey's paw: a small mummified monkey's paw no bigger than a child's hand, dark brown and shrivelled, with thin curled fingers and black nails.\n<Picture 3> is the place, the dining room: a small Victorian dining room in bright morning sun: a table laid for breakfast with a white cloth in the middle, a dark wooden sideboard against the back wall, a tall window on the left looking out on a garden path and a wooden gate, faded patterned wallpaper, a door to the hall on the right.\n\nScene overview: The answer. Everyone and everything looks as in the pictures.\n\nStoryboard:\n[0.0s-3.1s] Shot 1: the man from the factory looks up at last and slowly says two words.\n[3.1s-6.1s] Shot 2: the camera drifts past his shoulder to the sideboard behind him, where the monkey's paw lies in shadow.\n\nAudio: a clock ticking, then the ticking stops. No speech, no narration, no singing and no music.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "beat11",
+  "seed": 18,
+  "workflow": "video_minimax_h3_r2v",
+  "refs": [
+   "out/refs2/mrs.png",
+   "out/refs2/paw.png",
+   "out/refs2/dining.png"
+  ],
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "Boolean (Enable Lightning LoRA)",
+    "value",
+    true
+   ],
+   [
+    "Float (Duration)",
+    "value",
+    6.47
+   ],
+   [
+    "Input Text (Prompt)",
+    "value",
+    "2D hand-drawn animated film in the manner of a gothic storybook: confident clean ink outlines, cel-shaded colour over painted gouache textures, richly detailed backgrounds, clear morning sunlight that turns cold and grey as the day darkens, deep soft shadows, fluid full animation at 24 frames. England, 1902.\n\nsubject_definitions:\n<Picture 1> is Mrs White: a small gentle woman of fifty-eight with grey hair in a neat bun, in a dark green dress with a white knitted shawl over her shoulders.\n<Picture 2> is the thing, the monkey's paw: a small mummified monkey's paw no bigger than a child's hand, dark brown and shrivelled, with thin curled fingers and black nails.\n<Picture 3> is the place, the dining room: a small Victorian dining room in bright morning sun: a table laid for breakfast with a white cloth in the middle, a dark wooden sideboard against the back wall, a tall window on the left looking out on a garden path and a wooden gate, faded patterned wallpaper, a door to the hall on the right.\n\nScene overview: The mother sees what it means. Everyone and everything looks as in the pictures.\n\nStoryboard:\n[0.0s-6.5s] Shot 1: Mrs White slowly turns her head toward the sideboard; her eyes widen in horror; in the foreground, out of focus and then sharp, lies the monkey's paw.\n\nAudio: silence, a low wind. No speech, no narration, no singing and no music.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "beat12",
+  "seed": 19,
+  "workflow": "video_minimax_h3_r2v",
+  "refs": [
+   "out/refs2/white.png",
+   "out/refs2/paw.png",
+   "out/refs2/dining.png"
+  ],
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "Boolean (Enable Lightning LoRA)",
+    "value",
+    true
+   ],
+   [
+    "Float (Duration)",
+    "value",
+    5.47
+   ],
+   [
+    "Input Text (Prompt)",
+    "value",
+    "2D hand-drawn animated film in the manner of a gothic storybook: confident clean ink outlines, cel-shaded colour over painted gouache textures, richly detailed backgrounds, clear morning sunlight that turns cold and grey as the day darkens, deep soft shadows, fluid full animation at 24 frames. England, 1902.\n\nsubject_definitions:\n<Picture 1> is Mr White: a thin man of sixty with a bald crown, grey hair at the sides, a long grey moustache and small round spectacles, in a dark green knitted cardigan over a white collarless shirt, brown trousers and slippers.\n<Picture 2> is the thing, the monkey's paw: a small mummified monkey's paw no bigger than a child's hand, dark brown and shrivelled, with thin curled fingers and black nails.\n<Picture 3> is the place, the dining room: a small Victorian dining room in bright morning sun: a table laid for breakfast with a white cloth in the middle, a dark wooden sideboard against the back wall, a tall window on the left looking out on a garden path and a wooden gate, faded patterned wallpaper, a door to the hall on the right.\n\nScene overview: The father sees it too. Everyone and everything looks as in the pictures.\n\nStoryboard:\n[0.0s-5.5s] Shot 1: Mr White stares at the white envelope on the table, then lifts his eyes to the monkey's paw on the sideboard; his hands begin to shake; the sunlight in the room fades as a cloud passes.\n\nAudio: a low wind, the room going quiet. No speech, no narration, no singing and no music.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "beat13",
+  "seed": 20,
+  "workflow": "video_minimax_h3_r2v",
+  "refs": [
+   "out/refs2/white.png",
+   "out/refs2/mrs.png",
+   "out/refs2/clerk.png",
+   "out/refs2/dining.png"
+  ],
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "Boolean (Enable Lightning LoRA)",
+    "value",
+    true
+   ],
+   [
+    "Float (Duration)",
+    "value",
+    5.27
+   ],
+   [
+    "Input Text (Prompt)",
+    "value",
+    "2D hand-drawn animated film in the manner of a gothic storybook: confident clean ink outlines, cel-shaded colour over painted gouache textures, richly detailed backgrounds, clear morning sunlight that turns cold and grey as the day darkens, deep soft shadows, fluid full animation at 24 frames. England, 1902.\n\nsubject_definitions:\n<Picture 1> is Mr White: a thin man of sixty with a bald crown, grey hair at the sides, a long grey moustache and small round spectacles, in a dark green knitted cardigan over a white collarless shirt, brown trousers and slippers.\n<Picture 2> is Mrs White: a small gentle woman of fifty-eight with grey hair in a neat bun, in a dark green dress with a white knitted shawl over her shoulders.\n<Picture 3> is the man from the factory: a pale thin man of forty with slick dark hair, in a black suit and black tie, holding a black bowler hat in both hands.\n<Picture 4> is the place, the dining room: a small Victorian dining room in bright morning sun: a table laid for breakfast with a white cloth in the middle, a dark wooden sideboard against the back wall, a tall window on the left looking out on a garden path and a wooden gate, faded patterned wallpaper, a door to the hall on the right.\n\nScene overview: He cannot bear it. Everyone and everything looks as in the pictures.\n\nStoryboard:\n[0.0s-2.6s] Shot 1: Mr White rises, sways and clutches the edge of the table.\n[2.6s-5.3s] Shot 2: he collapses to the floor, pulling the tablecloth askew; Mrs White drops to her knees beside him; the man from the factory starts forward with his hat still in his hands.\n\nAudio: a chair falling, china rattling, a body hitting the floor. No speech, no narration, no singing and no music.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ }
+]
