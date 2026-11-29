@@ -596,6 +596,7 @@ async def plan(
         language=language_name(ctx.settings.language),
         beats=f"{style.story.beats[0]} to {style.story.beats[1]}",
         words=f"{low} to {high}",
+        example=_shown(style.story.example),
     )
     user = source if not notes else f"{source}\n\nNotes on the last plan: {notes}"
 
@@ -790,6 +791,16 @@ async def _best(
         if len(found := check(again)) <= len(left):
             best, left = again, found
     return best, left
+
+
+def _shown(example: str) -> str:
+    if not example.strip():
+        return ""
+    return (
+        "\nA narration written this way, from another story. Take its manner: how it opens, "
+        "names the hero, says what is at stake, moves in short steps and stops on the turn. "
+        "Never take its people, things or events.\n\n" + example.strip() + "\n"
+    )
 
 
 def _rules_brief(style: Style) -> str:

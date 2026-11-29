@@ -91,4 +91,5 @@ Plan in the order of the fields: each one rests on the one before.
 - `turn_line`: the one sentence of the narration, copied word for word, where everything
   changes. It stands in the second half.
 
+{example}
 Answer with JSON only.

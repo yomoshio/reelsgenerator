@@ -324,3 +324,31 @@ def test_a_card_shows_what_the_look_names_and_nothing_it_does_not() -> None:
     assert (morris.face, morris.hair, morris.hat) == (["mustache"], "bald", "cap")
     lady = story.faithful(story.PLAIN_CARD, "woman, 58, freckles, white shawl, a string of pearls")
     assert (lady.face, lady.extras) == (["freckles"], ["necklace", "scarf"])
+
+
+def test_the_tale_example_follows_the_rules_it_is_shown_for() -> None:
+    style = Styles(REPO / "styles").get("parlour")
+    example = " ".join(style.story.example.split())
+    people = [
+        story.Person(key="della", name="Делла", look="woman, 22", who="молодая жена клерка"),
+        story.Person(key="jim", name="Джим", look="man, 22", who="её муж, клерк"),
+    ]
+    outline = _outline(_golden()).model_copy(update={
+        "characters": people, "hero": "della", "narration": example,
+        "ending": "Он продал часы, чтобы купить ей гребни.",
+        "stakes_line": "А завтра Рождество, и ей нечего подарить мужу.",
+        "turn_line": "Там гребни.",
+    })  # fmt: skip
+    assert story.unclear(outline) == []
+    assert story.told_length(example, style) == ""
+
+
+async def test_the_planner_is_shown_the_example_of_its_style(tmp_path: Path) -> None:
+    llm = FakeLlm().answer("Outline", _outline(_golden())).answer("Heard", HEARD)
+    await story.plan(context(tmp_path, llm), Styles(REPO / "styles").get("parlour"), "идея")
+    assert "Делла" in llm.calls[0][2]
+    assert "turn at the end" in llm.calls[0][2]
+    llm = FakeLlm().answer("Outline", _outline(_golden())).answer("Heard", HEARD)
+    await story.plan(context(tmp_path, llm), STYLE, "идея")
+    assert "{example}" not in llm.calls[0][2]
+    assert "Делла" not in llm.calls[0][2]
