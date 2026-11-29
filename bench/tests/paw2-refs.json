@@ -1,0 +1,164 @@
+[
+ {
+  "name": "white",
+  "workflow": "image_minimax_h3_t2i",
+  "seed": 7,
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "CLIPTextEncode",
+    "text",
+    "Character design for a 2D hand-drawn animated film: confident clean ink outlines, cel-shaded colour with a light gouache texture, even neutral studio light.\n\nCharacter reference: full-length view of a thin man of sixty with a bald crown, grey hair at the sides, a long grey moustache and small round spectacles, in a dark green knitted cardigan over a white collarless shirt, brown trousers and slippers, standing, turned three-quarters to the viewer, calm face. The background is one flat pale grey with nothing in it: no room, no street, no fire, no rain.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "herbert",
+  "workflow": "image_minimax_h3_t2i",
+  "seed": 7,
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "CLIPTextEncode",
+    "text",
+    "Character design for a 2D hand-drawn animated film: confident clean ink outlines, cel-shaded colour with a light gouache texture, even neutral studio light.\n\nCharacter reference: full-length view of a tall cheerful young man of twenty-two with tousled chestnut hair, clean-shaven, in a white shirt with rolled sleeves, a mustard waistcoat and dark trousers, standing, turned three-quarters to the viewer, calm face. The background is one flat pale grey with nothing in it: no room, no street, no fire, no rain.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "mrs",
+  "workflow": "image_minimax_h3_t2i",
+  "seed": 7,
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "CLIPTextEncode",
+    "text",
+    "Character design for a 2D hand-drawn animated film: confident clean ink outlines, cel-shaded colour with a light gouache texture, even neutral studio light.\n\nCharacter reference: full-length view of a small gentle woman of fifty-eight with grey hair in a neat bun, in a dark green dress with a white knitted shawl over her shoulders, standing, turned three-quarters to the viewer, calm face. The background is one flat pale grey with nothing in it: no room, no street, no fire, no rain.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "clerk",
+  "workflow": "image_minimax_h3_t2i",
+  "seed": 7,
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "CLIPTextEncode",
+    "text",
+    "Character design for a 2D hand-drawn animated film: confident clean ink outlines, cel-shaded colour with a light gouache texture, even neutral studio light.\n\nCharacter reference: full-length view of a pale thin man of forty with slick dark hair, in a black suit and black tie, holding a black bowler hat in both hands, standing, turned three-quarters to the viewer, calm face. The background is one flat pale grey with nothing in it: no room, no street, no fire, no rain.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "dining",
+  "workflow": "image_minimax_h3_t2i",
+  "seed": 7,
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "CLIPTextEncode",
+    "text",
+    "2D hand-drawn animated film in the manner of a gothic storybook: confident clean ink outlines, cel-shaded colour over painted gouache textures, richly detailed backgrounds, clear morning sunlight that turns cold and grey as the day darkens, deep soft shadows, fluid full animation at 24 frames. England, 1902.\n\nWide establishing view of a small Victorian dining room in bright morning sun: a table laid for breakfast with a white cloth in the middle, a dark wooden sideboard against the back wall, a tall window on the left looking out on a garden path and a wooden gate, faded patterned wallpaper, a door to the hall on the right. Nobody in the room.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ },
+ {
+  "name": "paw",
+  "workflow": "image_minimax_h3_t2i",
+  "seed": 7,
+  "set": [
+   [
+    "ResolutionSelector",
+    "aspect_ratio",
+    "9:16 (Portrait Widescreen)"
+   ],
+   [
+    "ResolutionSelector",
+    "megapixels",
+    0.98
+   ],
+   [
+    "ResolutionSelector",
+    "multiple",
+    32
+   ],
+   [
+    "CLIPTextEncode",
+    "text",
+    "Character design for a 2D hand-drawn animated film: confident clean ink outlines, cel-shaded colour with a light gouache texture, even neutral studio light.\n\nProp reference: a small mummified monkey's paw no bigger than a child's hand, dark brown and shrivelled, with thin curled fingers and black nails, seen whole and alone, drawn flat in 2D with an ink outline and cel shading, not a 3D render. The background is one flat pale grey with nothing in it: no table, no lamp, no room.\n\nNo text, captions, subtitles, logos or watermarks anywhere. Vertical frame: faces and the main action stay in the upper two thirds."
+   ]
+  ]
+ }
+]

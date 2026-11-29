@@ -1,0 +1,258 @@
+{
+ "job": "jobs/1125-ef527e",
+ "style": "2D hand-drawn animated film in the manner of a gothic storybook: confident clean ink outlines, cel-shaded colour over painted gouache textures, richly detailed backgrounds, clear morning sunlight that turns cold and grey as the day darkens, deep soft shadows, fluid full animation at 24 frames. England, 1902.",
+ "sheet_style": "Character design for a 2D hand-drawn animated film: confident clean ink outlines, cel-shaded colour with a light gouache texture, even neutral studio light.",
+ "subjects": {
+  "white": {
+   "name": "Mr White",
+   "look": "a thin man of sixty with a bald crown, grey hair at the sides, a long grey moustache and small round spectacles, in a dark green knitted cardigan over a white collarless shirt, brown trousers and slippers"
+  },
+  "herbert": {
+   "name": "Herbert",
+   "look": "a tall cheerful young man of twenty-two with tousled chestnut hair, clean-shaven, in a white shirt with rolled sleeves, a mustard waistcoat and dark trousers"
+  },
+  "mrs": {
+   "name": "Mrs White",
+   "look": "a small gentle woman of fifty-eight with grey hair in a neat bun, in a dark green dress with a white knitted shawl over her shoulders"
+  },
+  "clerk": {
+   "name": "the man from the factory",
+   "look": "a pale thin man of forty with slick dark hair, in a black suit and black tie, holding a black bowler hat in both hands"
+  },
+  "dining": {
+   "name": "the dining room",
+   "look": "a small Victorian dining room in bright morning sun: a table laid for breakfast with a white cloth in the middle, a dark wooden sideboard against the back wall, a tall window on the left looking out on a garden path and a wooden gate, faded patterned wallpaper, a door to the hall on the right",
+   "place": true
+  },
+  "paw": {
+   "name": "the monkey's paw",
+   "look": "a small mummified monkey's paw no bigger than a child's hand, dark brown and shrivelled, with thin curled fingers and black nails",
+   "thing": true
+  }
+ },
+ "beats": [
+  {
+   "who": [
+    "white",
+    "mrs",
+    "herbert",
+    "paw",
+    "dining"
+   ],
+   "scene": "A bright morning after the stormy night; the fear has gone.",
+   "shots": [
+    [
+     1,
+     "the family sits at breakfast in the sunny dining room; Mr White points his teaspoon at the monkey's paw lying on the sideboard behind them and laughs, Herbert laughs with him, Mrs White smiles and shakes her head"
+    ]
+   ],
+   "audio": "birdsong, a teaspoon on china, a clock ticking"
+  },
+  {
+   "who": [
+    "paw",
+    "dining"
+   ],
+   "scene": "Two wishes are left.",
+   "shots": [
+    [
+     1,
+     "close-up on the dark sideboard in a shaft of sunlight: the monkey's paw lies still, and beside it two gold coins glint; the camera slowly pushes in, dust drifting in the light"
+    ]
+   ],
+   "audio": "a clock ticking, faint birdsong"
+  },
+  {
+   "who": [
+    "herbert",
+    "white",
+    "mrs",
+    "dining"
+   ],
+   "scene": "The son leaves for work at the factory.",
+   "shots": [
+    [
+     0.5,
+     "Herbert stands up from the table, puts on a flat cap and says something with a cheeky grin, rubbing thumb and fingers together"
+    ],
+    [
+     0.5,
+     "in the doorway to the hall Herbert turns, waves his hand and goes out; Mr White and Mrs White wave after him from the table"
+    ]
+   ],
+   "audio": "a chair scraping, footsteps, a door closing, birdsong"
+  },
+  {
+   "who": [
+    "mrs",
+    "clerk",
+    "dining"
+   ],
+   "scene": "Afternoon. A stranger hesitates at the gate.",
+   "shots": [
+    [
+     0.4,
+     "Mrs White stands at the tall window with a dish towel in her hands and looks out, frowning"
+    ],
+    [
+     0.6,
+     "seen through the window: the man from the factory stands at the garden gate in his black suit, puts his hand on the latch, steps back, walks away a few steps and comes back again"
+    ]
+   ],
+   "audio": "a clock ticking, wind, a gate latch rattling"
+  },
+  {
+   "who": [
+    "clerk",
+    "white",
+    "mrs",
+    "dining"
+   ],
+   "scene": "He comes in at last.",
+   "shots": [
+    [
+     1,
+     "the man from the factory stands just inside the dining room door, turning his bowler hat round and round in his hands and looking at the floor; Mr White and Mrs White rise slowly from the table and stare at him"
+    ]
+   ],
+   "audio": "a door opening, slow footsteps, a clock ticking"
+  },
+  {
+   "who": [
+    "clerk",
+    "mrs",
+    "dining"
+   ],
+   "scene": "The news.",
+   "shots": [
+    [
+     0.55,
+     "close-up of the pale face of the man from the factory: he speaks a few quiet words and lowers his eyes"
+    ],
+    [
+     0.45,
+     "close-up of Mrs White: her hand flies to her mouth, her eyes fill with tears"
+    ]
+   ],
+   "audio": "a clock ticking, a sharp breath"
+  },
+  {
+   "who": [
+    "mrs",
+    "white",
+    "dining"
+   ],
+   "scene": "The parents take it in.",
+   "shots": [
+    [
+     0.45,
+     "close-up of two old hands on the white tablecloth: Mrs White's hand seizes Mr White's and grips it hard"
+    ],
+    [
+     0.55,
+     "Mr White's face lit by the window, staring out at the garden without blinking, his spectacles catching the grey light"
+    ]
+   ],
+   "audio": "a clock ticking, wind against the window"
+  },
+  {
+   "who": [
+    "clerk",
+    "white",
+    "mrs",
+    "dining"
+   ],
+   "scene": "The firm sends its sympathy.",
+   "shots": [
+    [
+     1,
+     "the man from the factory takes a long white envelope from inside his jacket, lays it on the tablecloth and pushes it slowly toward Mr White and Mrs White, who sit frozen and do not touch it"
+    ]
+   ],
+   "audio": "paper sliding on cloth, a clock ticking"
+  },
+  {
+   "who": [
+    "white",
+    "dining"
+   ],
+   "scene": "The father asks.",
+   "shots": [
+    [
+     1,
+     "close-up of Mr White turning slowly from the window toward the visitor; his lips tremble, he swallows and asks a short question, his eyes wide with dread"
+    ]
+   ],
+   "audio": "a clock ticking, a shaky breath"
+  },
+  {
+   "who": [
+    "clerk",
+    "paw",
+    "dining"
+   ],
+   "scene": "The answer.",
+   "shots": [
+    [
+     0.5,
+     "the man from the factory looks up at last and slowly says two words"
+    ],
+    [
+     0.5,
+     "the camera drifts past his shoulder to the sideboard behind him, where the monkey's paw lies in shadow"
+    ]
+   ],
+   "audio": "a clock ticking, then the ticking stops"
+  },
+  {
+   "who": [
+    "mrs",
+    "paw",
+    "dining"
+   ],
+   "scene": "The mother sees what it means.",
+   "shots": [
+    [
+     1,
+     "Mrs White slowly turns her head toward the sideboard; her eyes widen in horror; in the foreground, out of focus and then sharp, lies the monkey's paw"
+    ]
+   ],
+   "audio": "silence, a low wind"
+  },
+  {
+   "who": [
+    "white",
+    "paw",
+    "dining"
+   ],
+   "scene": "The father sees it too.",
+   "shots": [
+    [
+     1,
+     "Mr White stares at the white envelope on the table, then lifts his eyes to the monkey's paw on the sideboard; his hands begin to shake; the sunlight in the room fades as a cloud passes"
+    ]
+   ],
+   "audio": "a low wind, the room going quiet"
+  },
+  {
+   "who": [
+    "white",
+    "mrs",
+    "clerk",
+    "dining"
+   ],
+   "scene": "He cannot bear it.",
+   "shots": [
+    [
+     0.5,
+     "Mr White rises, sways and clutches the edge of the table"
+    ],
+    [
+     0.5,
+     "he collapses to the floor, pulling the tablecloth askew; Mrs White drops to her knees beside him; the man from the factory starts forward with his hat still in his hands"
+    ]
+   ],
+   "audio": "a chair falling, china rattling, a body hitting the floor"
+  }
+ ]
+}
