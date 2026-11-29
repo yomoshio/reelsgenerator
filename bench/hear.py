@@ -5,9 +5,9 @@
 
 For every clip: how wide the melody of the voice swings (the spread of its pitch in
 semitones, the middle half of it, which a few slips of the tracker do not move), how much
-the loudness moves, what share of the time is pause and the longest pause, and, when the text is known,
-syllables a second while speaking. The numbers are rough: they sort the page and catch a
-voice that is far off in pitch or pace, and the ear decides. Needs ffmpeg, numpy."""
+the loudness moves, what share of the time is pause and the longest pause, and, when the
+text is known, syllables a second while speaking. The numbers are rough: they sort the page
+and catch a voice that is far off in pitch or pace, and the ear decides. Needs ffmpeg, numpy."""
 
 import argparse
 import html
