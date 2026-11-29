@@ -133,16 +133,6 @@ async def shot_list(ctx: Context, plan: story.Outline, told: list[str]) -> tuple
     return best, left
 
 
-def styled(styles: Styles, briefs: dict[str, str], name: str) -> Style:
-    """The channel's style with the story brief the idea asks for; an empty brief keeps the
-    style's own rules serial."""
-    style = styles.get("parlour")
-    if not briefs.get(name):
-        return style
-    rules = style.story.model_copy(update={"brief": briefs[name], "rules": (0, 0)})
-    return style.model_copy(update={"story": rules})
-
-
 def saved(folder: Path, files: dict[str, str]) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():
@@ -211,7 +201,7 @@ async def main() -> None:
         for idea in asked["ideas"]:
             if args.only and idea["name"] not in args.only:
                 continue
-            style = styled(styles, asked["briefs"], idea["brief"])
+            style = styles.get(idea["style"])
             rows.append(await one(ctx, style, idea, folder / idea["name"]))
             print(json.dumps(rows[-1], ensure_ascii=False), flush=True)
             saved(folder, {"summary.md": summary(model, rows)})

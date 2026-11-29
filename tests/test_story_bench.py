@@ -93,7 +93,7 @@ async def test_an_idea_becomes_a_script_and_a_checked_shot_list(tmp_path: Path) 
     )
     ctx = context(tmp_path, llm)
     asked = json.loads((REPO / "bench" / "tests" / "ideas.json").read_text(encoding="utf-8"))
-    style = bench.styled(Styles(REPO / "styles"), asked["briefs"], "tale")
+    style = Styles(REPO / "styles").get(asked["ideas"][0]["style"])
     assert style.story.rules == (0, 0)
     row = await bench.one(ctx, style, asked["ideas"][0], tmp_path / "paw")
     assert row["shots_wrong"] == []
