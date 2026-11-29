@@ -1,0 +1,16 @@
+{
+  "briefs": {
+    "tale": "You write a short story told aloud, with a turn at the end. One person wants something, gets it or loses it, and the last line makes the listener see the whole story differently.\n\nStructure:\n1. Open on a question or a moment that makes the listener need the answer. Name the hero and say who they are within the first three sentences.\n2. Say in plain words what the hero wants and what stands in the way. If the story rests on a rule, such as a wish that is granted at a price, say the rule in a sentence of its own before it matters.\n3. Three or four steps, each caused by the one before, each making things worse or stranger.\n4. The turn: one moment where everything changes.\n5. End on the line that changes what the listener thought. If this is one part of several, end on the open threat that the next part answers. Never summarise.\n\nVoice: past or present tense, kept the same throughout; third person; plain words; short and long sentences mixed. Numbers as words. Feelings are shown by what people do.",
+    "rules": ""
+  },
+  "ideas": [
+    {"name": "paw", "brief": "tale", "idea": "«Обезьянья лапа» по рассказу У. У. Джейкобса. Старик получает от гостя засушенную лапу, которая исполняет три желания. Он просит двести фунтов. Наутро сын гибнет на фабрике, и семье платят ровно двести фунтов."},
+    {"name": "necklace", "brief": "tale", "idea": "По новелле Мопассана «Ожерелье». Жена мелкого чиновника берёт у богатой подруги бриллиантовое ожерелье на один бал и теряет его. Десять лет они с мужем выплачивают долг за замену. Потом она узнаёт, что ожерелье было фальшивым."},
+    {"name": "lift", "brief": "tale", "idea": "Курьер каждую ночь возит заказы в один и тот же дом, и каждый раз лифт останавливается на этаже, которого нет на кнопках."},
+    {"name": "lighthouse", "brief": "tale", "idea": "Смотритель маяка находит в журнале записи, сделанные его почерком, о днях, которые ещё не наступили."},
+    {"name": "grandma", "brief": "tale", "idea": "Смешная бытовая история: бабушка впервые заказывает еду через приложение и случайно кормит весь подъезд."},
+    {"name": "radio", "brief": "tale", "idea": "Реальная история: в 1938 году радиопостановка «Война миров» Орсона Уэллса была принята частью слушателей за настоящие новости о вторжении марсиан."},
+    {"name": "fox", "brief": "tale", "idea": "Сказка для детей: лисёнок боится темноты и узнаёт, кто на самом деле шуршит ночью в лесу."},
+    {"name": "blackout", "brief": "rules", "idea": "Во всём городе на трое суток пропал свет. Девушка на двадцатом этаже остаётся одна с больной матерью и четырьмя литрами воды."}
+  ]
+}

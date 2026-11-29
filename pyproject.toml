@@ -43,6 +43,7 @@ ignore = ["PLR2004", "PLR0913"]
 # Each engine is imported only in the environment that has it; the page is Russian.
 "bench/say.py" = ["PLC0415"]
 "bench/hear.py" = ["RUF001"]
+"bench/story.py" = ["RUF001"]
 "services/tts/design_voice.py" = ["RUF001"]
 "services/tts/qwen/design_voice.py" = ["RUF001"]
 # ComfyUI calls block methods with one keyword per input, and the labels are Russian.
