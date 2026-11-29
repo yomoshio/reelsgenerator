@@ -30,6 +30,7 @@ class StyleError(Exception):
 
 class StoryRules(BaseModel):
     brief: str = Field(description="Prose for the planner: structure, voice, what to avoid.")
+    example: str = Field(default="", description="A whole narration written the way asked.")
     seconds: tuple[int, int] = (60, 95)
     beats: tuple[int, int] = (9, 16)
     words: int = Field(default=14, ge=4, description="Most words in one line of a beat.")
