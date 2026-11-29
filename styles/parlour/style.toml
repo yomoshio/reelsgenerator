@@ -1,4 +1,4 @@
-about = "A classic story with a turn at the end, told as rules in a warm lamplit room, 60 to 95 seconds."
+about = "A classic story with a turn at the end, told in a warm lamplit room, 60 to 95 seconds."
 music = "music.flac"
 bed = "drone.wav"
 
@@ -24,29 +24,46 @@ place.
 seconds = [60, 95]
 beats = [9, 16]
 words = 14
-rules = [2, 4]
+rules = [0, 0]
 brief = """
-You write one part of a serial survival story told as rules. A person is in the middle of
-a crisis in an ordinary place, a block of flats, a stairwell, a kitchen at night, and the
-narrator explains, one rule at a time, what they do to stay alive and why.
+You write a short story told aloud, with a turn at the end. One person wants something,
+gets it or loses it, and the last line makes the listener see the whole story differently.
 
-Structure of a part:
-1. Open on the danger itself, as a question to the viewer or a threat, with the name of
-   the person it happens to in the next line. One short line of context for someone who
-   missed the earlier parts, never more.
-2. Two to four rules. The narrator says each one aloud in a few words, and the beat that
-   says it brings up its numbered rule card. Each rule has a limit that can be counted:
-   one minute of light, three knocks, forty floors, a guard change at four.
-3. After each rule, a beat or two show it at work in exact numbers: floors, minutes,
-   names, counts. Name people by first name.
-4. Quote speech through the narrator in one short line, "He says: ...", never a dialogue.
-5. The last beat turns the part over: a knock from a floor that is empty, a count that
-   now holds a different name. End on the one line that changes what the viewer thought.
-   Never summarise.
+Structure:
+1. Open on a question or a moment that makes the listener need the answer. Name the hero
+   and say who they are in the first three sentences.
+2. Say in plain words what the hero wants and what stands in the way. If the story rests
+   on a rule, such as a wish that is granted at a price, say the rule in a sentence of its
+   own before it matters.
+3. Three or four steps, each caused by the one before, each making things worse or
+   stranger. Leave out what the ending does not need.
+4. The turn: one moment where everything changes.
+5. End on the line that changes what the listener thought. If this is one part of
+   several, give one line of what came before near the start, and end on the open threat
+   the next part answers. Never summarise and never explain the moral.
 
-Voice: present tense, third person, plain words, sentences of three to ten words, one fact
-per sentence. Write numbers as words, because the narrator reads them aloud. Do not
-describe fear with adjectives; the dread comes from specifics.
+Voice: one tense kept throughout, third person, plain words, short and long sentences
+mixed. Quote speech through the narrator in one short line. Numbers as words. Feelings
+are shown by what people do.
+"""
+example = """
+Что можно купить на один доллар восемьдесят семь центов? Делла, молодая жена клерка Джима, пересчитала монеты трижды. Больше не стало. А завтра Рождество, и ей нечего подарить мужу.
+
+У них с Джимом только два сокровища. Первое — его золотые часы, которые достались ему от деда. Второе — волосы Деллы: каштановые, ниже колен.
+
+Она давно знает, что хочет подарить. Платиновую цепочку для его часов, за двадцать один доллар. Сейчас Джим носит часы на старом ремешке и стыдится доставать их при людях. Но где взять двадцать долларов?
+
+Делла подходит к зеркалу. Распускает волосы. И долго на них смотрит.
+
+Через час она стоит в лавке, где покупают волосы. Хозяйка взвешивает косу на руке и говорит: «Двадцать долларов». Щёлкают ножницы.
+
+Вечером цепочка лежит у Деллы в ладони, а на голове у неё короткие кудряшки, как у мальчишки. Она боится только одного — что Джим её разлюбит.
+
+Дверь открывается. Джим замирает на пороге и смотрит на её голову… Не сердито. Растерянно. Он молча кладёт на стол свёрток.
+
+Делла разворачивает бумагу — и вскрикивает. Там гребни. Черепаховые, с камнями, те самые, на которые она целый год смотрела в витрине. Гребни для волос, которых больше нет.
+
+Она протягивает мужу цепочку: «Давай скорее часы!» А Джим садится на кушетку и улыбается. Он продал часы, чтобы купить ей гребни.
 """
 
 [palette]
