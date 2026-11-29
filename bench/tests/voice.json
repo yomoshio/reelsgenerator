@@ -1,0 +1,71 @@
+{
+  "texts": {
+    "hook": "Что б+удет, +если загад+ать жел+ание — и он+о сб+удется? Стар+ик У+айт узн+ал +это за одн+у ночь. И заплат+ил за +это с+ыном.",
+    "tale": "В дверь постуч+али. Т+ихо… пот+ом гр+омче. Стар+ик з+амер: в так+ую ночь к ним никт+о не х+одит. Он встал, взял л+ампу и пошёл открыв+ать — а на пор+оге сто+ял челов+ек, кот+орого он не в+идел дв+адцать лет!",
+    "stress": "Он з+апер зам+ок и ушёл в ст+арый з+амок. Дор+ога дорог+а тем, кто её прошёл. Вор+она с+ела на вор+ота, а с+орок сор+ок полет+ели з+а реку. Звон+ит ст+орож: стекл+а б+ольше нет, стёкла в+ывезли.",
+    "flat": "Свет пог+ас, и он ост+ался в темнот+е, и усл+ышал шаг+и, кот+орые шли к ег+о дв+ери, и он п+онял, что +это не сос+ед.",
+    "performed": "Свет пог+ас. Он ост+ался в темнот+е… и усл+ышал шаг+и. Шаг+и шли к ег+о дв+ери. И тогд+а он п+онял: +это не сос+ед!"
+  },
+  "sample": "Слушай, что было дальше! Он открыл дверь — а там никого. Пусто. Только на полу лежит записка… Знаешь, что в ней было написано? Одно слово: «Беги».",
+  "designs": {
+    "teller": "A man in his thirties telling a scary story to friends: lively warm baritone, energetic, quick pace, wide pitch range, clear emphasis on the key words, tension and a smile in the voice.",
+    "trailer": "A deep male voice of a film trailer narrator: dramatic, intense, strong pauses, rising tension, powerful emphasis.",
+    "blogger": "A young man, a popular video blogger: bright, quick, excited, conversational, high energy, close to the microphone.",
+    "actress": "A woman in her thirties, a theatre actress telling a mystery: expressive rich alto, emotional, quick changes from a near whisper to full voice."
+  },
+  "rounds": {
+    "pick": {"texts": ["hook", "tale"], "voices": "all", "variants": "base"},
+    "sweep": {"texts": ["hook", "tale"], "voices": ["teller"], "variants": "sweep"},
+    "marks": {"texts": ["stress"], "voices": ["teller"], "variants": "base", "marks": [true, false]},
+    "text": {"texts": ["flat", "performed"], "voices": ["teller"], "variants": "base"}
+  },
+  "engines": {
+    "chatterbox": {
+      "marks": "acute",
+      "variants": [
+        {"tag": "v2"},
+        {"tag": "v3", "model": "v3"},
+        {"tag": "v3-e08-c03", "model": "v3", "exaggeration": 0.8, "cfg": 0.3, "sweep": true},
+        {"tag": "v3-e10-c02", "model": "v3", "exaggeration": 1.0, "cfg": 0.2, "sweep": true},
+        {"tag": "v3-e07-c05-hot", "model": "v3", "exaggeration": 0.7, "cfg": 0.5, "temperature": 0.95, "sweep": true}
+      ]
+    },
+    "f5": {
+      "marks": "plus",
+      "variants": [
+        {"tag": "misha-v2", "repo": "Misha24-10/F5-TTS_RUSSIAN", "file": "F5TTS_v1_Base_v2/model_last_inference.safetensors", "vocab": "F5TTS_v1_Base/vocab.txt"},
+        {"tag": "espeech", "repo": "ESpeech/ESpeech-TTS-1_RL-V2", "file": "espeech_tts_rlv2.pt", "vocab": "vocab.txt"},
+        {"tag": "emotional", "repo": "Andreevai/f5-tts-russian-emotional", "file": "model.safetensors", "vocab": "vocab.txt"},
+        {"tag": "espeech-fast", "repo": "ESpeech/ESpeech-TTS-1_RL-V2", "file": "espeech_tts_rlv2.pt", "vocab": "vocab.txt", "speed": 1.15, "sweep": true},
+        {"tag": "emotional-fast", "repo": "Andreevai/f5-tts-russian-emotional", "file": "model.safetensors", "vocab": "vocab.txt", "speed": 1.15, "sweep": true}
+      ]
+    },
+    "cosy": {
+      "marks": "none",
+      "variants": [
+        {"tag": "clone"},
+        {"tag": "lively", "instructions": "Speak vividly and with emotion, like a storyteller who keeps the listener in suspense.", "sweep": true},
+        {"tag": "quick", "instructions": "Speak fast and with excitement.", "sweep": true}
+      ]
+    },
+    "higgs": {
+      "marks": "none",
+      "variants": [
+        {"tag": "clone"},
+        {"tag": "expressive", "prefix": "<|prosody:expressive_high|>", "sweep": true},
+        {"tag": "expressive-fast", "prefix": "<|prosody:expressive_high|><|prosody:speed_fast|>", "sweep": true},
+        {"tag": "fear", "prefix": "<|emotion:fear|><|prosody:expressive_high|>", "sweep": true},
+        {"tag": "awe", "prefix": "<|emotion:awe|>", "sweep": true}
+      ]
+    },
+    "moss": {
+      "marks": "none",
+      "variants": [
+        {"tag": "clone"},
+        {"tag": "lively", "instructions": "Speak vividly and with emotion, like a storyteller who keeps the listener in suspense.", "sweep": true}
+      ]
+    },
+    "omni": {"marks": "none", "variants": [{"tag": "clone"}]},
+    "qwen": {"marks": "none", "variants": [{"tag": "clone"}]}
+  }
+}
