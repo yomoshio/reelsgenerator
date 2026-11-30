@@ -10,6 +10,8 @@ a book.
   into beats and add only what the structure above needs. When the text numbers its
   events, every numbered event becomes a beat of its own, in its order: none is merged
   away or dropped, least of all the one the ending depends on, such as a lie or a wish.
+  A side detail inside an event is another matter: if it would need a sentence of
+  explaining and the ending does not use it, leave it out.
 - One sentence: invent the episode inside the structure above.
 
 Plan in the order of the fields: each one rests on the one before.
@@ -23,6 +25,15 @@ Plan in the order of the fields: each one rests on the one before.
   gives a look, copy it word for word. Otherwise write each `look` in English: age, build,
   one feature that sets the face apart, hair, clothes in one signature colour and shoes,
   all of the story's time and place. A look never holds a thing in the hands or an action.
+  `who` is who they are in the story, two or three words in {language}, the words the
+  narrator will use when first naming them: «старик, хозяин дома», «его сын», «старый
+  друг семьи».
+- `hero`: the key of the one character whose story this is. The episode is told from
+  their side.
+- `want`: one plain sentence in {language}: what the hero wants or fears.
+- `obstacle`: one plain sentence in {language}: what stands in the way, or what getting it
+  costs. If you cannot write `want` and `obstacle` simply, the story is not ready: think
+  again before going on.
 - `places`: the two to four places where the episode happens. `key` is a short latin id,
   `name` is in {language}, `kind` is the nearest of room, stairwell, section (a cut
   through a building), street, shop, outdoors, or custom when none fits. `look` is in
@@ -47,20 +58,10 @@ Plan in the order of the fields: each one rests on the one before.
 - `planted`: the small detail shown in an early beat that the last beat brings back.
 - `ending`: the last line of the episode in {language}, a statement that changes what the
   viewer thought.
-- `narration`: the whole voiceover in {language}, {words} words, told by one storyteller
-  to one listener as one story, from the opening to the last line, which is `ending` word
-  for word. It tells the beats in their order and adds nothing they do not have. Write it
-  to be heard:
-  - sentences of different lengths: a long one that carries the listener along, then a
-    short one that stops them; never three sentences of the same shape in a row;
-  - joints that lead from one moment to the next, such as «но», «и тогда», «а потом»,
-    «только вот», so the story flows instead of listing facts;
-  - what the hero feels or thinks, said plainly, at the moments that matter, and one
-    concrete detail where it counts: a sound, a number, an object in the hand;
-  - "…" where the voice holds its breath, "—" before a sudden turn, "?" and "!" where it
-    rises;
-  - numbers written as words; no lists, no headings, no stage directions, nothing in
-    brackets: every word is read aloud;
-  - only real words of {language} in their right forms, the way a careful editor writes.
+- `narration`: a first draft of the voiceover in {language}: the beats told in order in a
+  few plain sentences each. A storyteller rewrites it afterwards, so spend your care on the
+  plan above.
+- `stakes_line`, `turn_line`: the sentence of your draft that says what is at stake, and
+  the one where everything changes.
 
 Answer with JSON only.

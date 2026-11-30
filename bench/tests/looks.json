@@ -1,0 +1,42 @@
+{
+  "storybook": {
+    "style": "2D hand-drawn animated film in the manner of a gothic storybook: confident clean ink outlines, cel-shaded colour over painted gouache textures, richly detailed backgrounds, warm amber light against cold blue shadow, deep soft shadows, fluid full animation at 24 frames.",
+    "sheet_style": "Character design for a 2D hand-drawn animated film: confident clean ink outlines, cel-shaded colour with a light gouache texture, even neutral studio light.",
+    "thing_style": "drawn flat in 2D with an ink outline and cel shading, not a 3D render"
+  },
+  "anime": {
+    "style": "Japanese animated feature film: clean thin linework, flat cel colour with two-tone shading, large expressive eyes, detailed painted backgrounds with soft atmospheric light, cinematic framing, fluid animation at 24 frames.",
+    "sheet_style": "Character design sheet for a Japanese animated film: clean thin linework, flat cel colour with two-tone shading, even neutral light.",
+    "thing_style": "drawn in clean thin linework with flat cel colour, not a 3D render"
+  },
+  "film": {
+    "style": "Live-action period drama shot on 35 mm film: real actors, natural skin, practical light from lamps and windows, shallow depth of field, fine film grain, muted rich colour, steady cinematic camera.",
+    "sheet_style": "Costume test photograph for a live-action film: a real person, natural skin, soft even studio light, 85 mm lens.",
+    "thing_style": "a product photograph of the real object under soft even studio light"
+  },
+  "cgi": {
+    "style": "Stylised 3D animated feature film: rounded appealing characters with large eyes, soft subsurface skin, detailed fabric, warm global illumination, shallow depth of field, smooth full animation.",
+    "sheet_style": "Character turnaround render for a stylised 3D animated film: rounded appealing shapes, soft even studio light.",
+    "thing_style": "a stylised 3D render with soft even studio light"
+  },
+  "flat": {
+    "style": "Flat vector motion graphics for a mobile explainer: simple geometric shapes, flat fills with no gradients, no outlines, a dark navy and teal palette with one warm accent, minimal detail, smooth eased motion.",
+    "sheet_style": "Character design in flat vector shapes: simple geometry, flat fills with no gradients, no outlines, minimal detail.",
+    "thing_style": "drawn as flat vector shapes with flat fills, no outlines, not a 3D render"
+  },
+  "noir": {
+    "style": "Black-and-white graphic novel brought to motion: heavy black ink, hard-edged shadows, strong contrast, a single red accent colour, rain and smoke as white strokes, limited animation with bold poses.",
+    "sheet_style": "Character design for a black-and-white graphic novel: heavy black ink, hard-edged shadows, strong contrast, one red accent.",
+    "thing_style": "drawn in heavy black ink with hard shadows, not a 3D render"
+  },
+  "clay": {
+    "style": "Stop-motion animation with clay puppets on miniature handmade sets: visible fingerprints in the clay, felt and wood textures, small practical lamps, slightly jerky movement at 12 frames, shallow depth of field.",
+    "sheet_style": "A clay stop-motion puppet photographed on a plain table: visible fingerprints, felt clothes, soft even light.",
+    "thing_style": "a small handmade clay prop photographed under soft even light"
+  },
+  "watercolour": {
+    "style": "Animated watercolour illustration: loose pencil lines, transparent washes that bleed at the edges, visible paper grain, pale daylight palette, gentle limited animation.",
+    "sheet_style": "Character study in watercolour: loose pencil lines, transparent washes, visible paper grain.",
+    "thing_style": "painted in watercolour with loose pencil lines, not a 3D render"
+  }
+}

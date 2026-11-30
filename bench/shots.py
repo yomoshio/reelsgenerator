@@ -4,10 +4,14 @@
     python3 bench/shots.py bench/tests/paw.json h3-r2v          MiniMax H3 led by those pictures
     python3 bench/shots.py bench/tests/paw.json h3-t2v --turbo  MiniMax H3 from text alone, 8 steps
     python3 bench/shots.py bench/tests/paw.json ltx-t2v --beats 1 5 9
+    python3 bench/shots.py bench/tests/paw.json refs --look anime     the same story in another look
 
 The list goes to bench/tests/<episode>-<way>.json; bench/run.py runs it with
 --out bench/out/<episode>-<way>, and bench/episode.py joins that folder with the voice. A beat
-is as long as its line in the job's voice/timing.json, and never shorter than the model can make."""
+is as long as its line in the job's voice/timing.json, or as the list itself says when it has
+no job (bench/story.py writes such lists), and never shorter than the model can make. A look
+of bench/tests/looks.json replaces the story's own style; its tests and pictures carry the
+look's name."""
 
 import argparse
 import json
@@ -26,10 +30,12 @@ SHEETS = {
               "to the viewer, calm face. The background is one flat pale grey with nothing in it: "
               "no room, no street, no fire, no rain.",
     "place": "Wide establishing view of {look}. Nobody in the room.",
-    "thing": "Prop reference: {look}, seen whole and alone, drawn flat in 2D with an ink outline "
-             "and cel shading, not a 3D render. The background is one flat pale grey "
-             "with nothing in it: no table, no lamp, no room.",
+    "thing": "Prop reference: {look}, seen whole and alone, {thing_style}. The background is one "
+             "flat pale grey with nothing in it: no table, no lamp, no room.",
 }  # fmt: skip
+
+
+INKED = "drawn flat in 2D with an ink outline and cel shading, not a 3D render"
 
 
 def kind(subject: dict) -> str:
@@ -81,17 +87,25 @@ def tests(story: dict, way: str, args: argparse.Namespace) -> list[dict]:
     size = [["ResolutionSelector", "aspect_ratio", PORTRAIT],
             ["ResolutionSelector", "megapixels", args.megapixels],
             ["ResolutionSelector", "multiple", 32]]  # fmt: skip
+    drawn = story.get("thing_style", INKED)
     if way == "refs":
         return [
             {"name": key, "workflow": "image_minimax_h3_t2i", "seed": args.seed,
              "set": [*size, ["CLIPTextEncode", "text",
                      f"{story['style' if kind(subject) == 'place' else 'sheet_style']}\n\n"
-                     f"{SHEETS[kind(subject)].format(look=subject['look'])}\n\n{CLEAN}"]]}
+                     f"{SHEETS[kind(subject)].format(look=subject['look'], thing_style=drawn)}"
+                     f"\n\n{CLEAN}"]]}
             for key, subject in story["subjects"].items()
         ]  # fmt: skip
-    timing = json.loads((HERE.parent / story["job"] / "voice" / "timing.json").read_text("utf-8"))
+    if "job" in story:
+        timing = json.loads(
+            (HERE.parent / story["job"] / "voice" / "timing.json").read_text("utf-8")
+        )
+        lengths = timing["beats"]
+    else:
+        lengths = story["beats"]
     out = []
-    for n, (beat, said) in enumerate(zip(story["beats"], timing["beats"], strict=True), 1):
+    for n, (beat, said) in enumerate(zip(story["beats"], lengths, strict=True), 1):
         if args.beats and n not in args.beats:
             continue
         test: dict = {"name": f"beat{n:02d}", "seed": args.seed + n}
@@ -135,9 +149,17 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--refs", default="refs", help="the folder in bench/out with the pictures")
     parser.add_argument("--tag", default="", help="added to the list's name")
+    parser.add_argument("--look", help="a look of bench/tests/looks.json in place of the story's")
+    parser.add_argument("--to", type=Path, help="where the list is written")
     args = parser.parse_args()
     story = json.loads(args.story.read_text(encoding="utf-8"))
-    target = args.story.with_name(f"{args.story.stem}-{args.way}{args.tag}.json")
+    if args.look:
+        looks = json.loads((HERE / "tests" / "looks.json").read_text(encoding="utf-8"))
+        story |= looks[args.look]
+        args.tag = f"-{args.look}{args.tag}"
+        if args.refs == "refs":
+            args.refs = f"looks/{args.look}/refs"
+    target = args.to or args.story.with_name(f"{args.story.stem}-{args.way}{args.tag}.json")
     made = tests(story, args.way, args)
     target.write_text(json.dumps(made, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{target}: {len(made)} tests")
