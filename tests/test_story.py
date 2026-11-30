@@ -54,6 +54,10 @@ def _outline(ep: Episode) -> Outline:
     ]})  # fmt: skip
 
 
+def _told(outline: Outline) -> dict[str, str]:
+    return outline.model_dump(include={"narration", "stakes_line", "turn_line"})
+
+
 HEARD = {"hero": "Артём", "wants": "подняться выше воды", "danger": "утонуть",
          "story": "Артём поднимается по лестнице от воды.", "unclear": []}  # fmt: skip
 PAW = (
@@ -96,6 +100,16 @@ def test_a_person_introduced_in_the_next_sentence_is_known() -> None:
     assert "Герберт (" not in said
 
 
+def test_someone_called_by_what_they_are_needs_no_introduction() -> None:
+    guest = story.Person(key="guest", name="гость", look="man, 50", who="старый солдат")
+    outline = _paw()
+    told = PAW.replace("это Моррис", "это гость")
+    found = story.unclear(outline.model_copy(update={
+        "characters": [*outline.characters[:2], guest], "narration": told,
+    }))  # fmt: skip
+    assert not any("гость" in p for p in found if "who they are" in p)
+
+
 def test_stakes_said_late_and_a_turn_said_early_are_reported() -> None:
     found = story.unclear(_paw(
         stakes_line="Все уходят спать.",
@@ -112,11 +126,14 @@ def test_a_line_that_is_not_in_the_narration_and_a_hero_who_comes_late_are_repor
     assert any("whose story it is" in p for p in found)
 
 
-def test_a_long_sentence_and_a_changed_ending_are_reported() -> None:
+def test_a_long_sentence_and_a_chopped_narration_are_reported() -> None:
     long = "Он " + "идёт и " * 12 + "падает."
     found = story.unclear(_paw(narration=f"{PAW} {long}"))
     assert any("too long to follow" in p for p in found)
-    assert any("`ending`" in p for p in found)
+    chopped = "Мистер Уайт, хозяин дома, встал. " + "Он шёл. " * 8
+    found = story.unclear(_paw(narration=chopped))
+    assert any("all of one length" in p for p in found)
+    assert not any("one length" in p for p in story.unclear(_outline(_golden())))
 
 
 def test_what_the_listener_missed_goes_back_to_the_planner() -> None:
@@ -132,13 +149,19 @@ def test_what_the_listener_missed_goes_back_to_the_planner() -> None:
 async def test_a_plan_the_listener_could_not_follow_is_written_again(tmp_path: Path) -> None:
     outline = _outline(_golden())
     lost = {**HEARD, "unclear": ["«рация» — whose radio it is"]}
-    llm = FakeLlm().answer("Outline", outline, outline).answer("Heard", lost, HEARD)
+    llm = (
+        FakeLlm()
+        .answer("Outline", outline)
+        .answer("Told", _told(outline), _told(outline))
+        .answer("Heard", lost, HEARD)
+    )
     made, heard, left = await story.plan(context(tmp_path, llm), STYLE, "идея")
     assert made == outline
     assert left == []
     assert heard is not None
-    assert "whose radio it is" in llm.calls[2][3]
-    assert llm.calls[1][3] == outline.narration
+    assert "whose radio it is" in llm.calls[3][3]
+    assert outline.narration in llm.calls[3][3]
+    assert llm.calls[2][3] == outline.narration
 
 
 def test_the_golden_episode_passes_every_check() -> None:
@@ -222,11 +245,17 @@ async def test_the_plan_is_made_again_while_the_narration_is_too_long(tmp_path: 
     ep = _golden()
     short = _outline(ep)
     long = short.model_copy(update={"narration": short.narration * 3})
-    llm = FakeLlm().answer("Outline", long, short).answer("Heard", HEARD)
+    llm = (
+        FakeLlm()
+        .answer("Outline", short)
+        .answer("Told", _told(long), _told(short))
+        .answer("Heard", HEARD)
+    )
     outline, _, left = await story.plan(context(tmp_path, llm), STYLE, "идея")
     assert outline == short
     assert left == []
-    assert "was off" in llm.calls[1][3]
+    assert "fix all of this" in llm.calls[2][3]
+    assert [call[0] for call in llm.calls] == ["Outline", "Told", "Told", "Heard"]
 
 
 async def test_the_editor_is_skipped_unless_set(tmp_path: Path) -> None:
@@ -263,6 +292,7 @@ async def test_the_write_stage_leaves_a_staged_cast_episode(tmp_path: Path) -> N
     llm = (
         FakeLlm()
         .answer("Outline", _outline(ep))
+        .answer("Told", _told(_outline(ep)))
         .answer("Heard", HEARD)
         .answer(
             "Cut",
@@ -345,10 +375,12 @@ def test_the_tale_example_follows_the_rules_it_is_shown_for() -> None:
 
 async def test_the_planner_is_shown_the_example_of_its_style(tmp_path: Path) -> None:
     llm = FakeLlm().answer("Outline", _outline(_golden())).answer("Heard", HEARD)
+    llm.answer("Told", _told(_outline(_golden())))
     await story.plan(context(tmp_path, llm), Styles(REPO / "styles").get("parlour"), "идея")
-    assert "Делла" in llm.calls[0][2]
+    assert "Делла" in llm.calls[1][2]
     assert "turn at the end" in llm.calls[0][2]
     llm = FakeLlm().answer("Outline", _outline(_golden())).answer("Heard", HEARD)
+    llm.answer("Told", _told(_outline(_golden())))
     await story.plan(context(tmp_path, llm), STYLE, "идея")
-    assert "{example}" not in llm.calls[0][2]
-    assert "Делла" not in llm.calls[0][2]
+    assert "{example}" not in llm.calls[1][2]
+    assert "Делла" not in llm.calls[1][2]

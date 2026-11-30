@@ -66,7 +66,15 @@ served() {
     shift 2
     venv sglang 3.12
     [ -d /root/sglang-omni ] || git clone -q --depth 1 https://github.com/sgl-project/sglang-omni /root/sglang-omni
-    (cd /root/sglang-omni && add --prerelease=allow -e "." soundfile hf_transfer) || return 1
+    (cd /root/sglang-omni && add --prerelease=allow -e "." soundfile hf_transfer ninja) || return 1
+    export PATH="$VENVS/sglang/bin:$PATH"
+    # sglang собирает свои ядра на лету и требует компилятор CUDA не старше 12.9.
+    if [ ! -f /usr/local/cuda-12.9/include/curand.h ]; then
+        apt-get install -y -qq cuda-nvcc-12-9 cuda-cudart-dev-12-9 cuda-libraries-dev-12-9 >/dev/null 2>&1
+    fi
+    if [ -x /usr/local/cuda-12.9/bin/nvcc ]; then
+        export CUDA_HOME=/usr/local/cuda-12.9 PATH="/usr/local/cuda-12.9/bin:$PATH"
+    fi
     local extra=()
     case $name in
         moss) extra=(--config examples/configs/moss_tts.yaml) ;;
@@ -88,6 +96,7 @@ served() {
     for _ in $(seq 200); do
         curl -fsS -m 3 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1 && { up=1; break; }
         sleep 5
+        pgrep -f "^$VENVS/sglang/bin/python.*sgl-omni" >/dev/null || break
     done
     [ -n "$up" ] && SPEECH_URL="http://127.0.0.1:$PORT" say "$name" "$@"
     local code=$?

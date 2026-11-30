@@ -88,6 +88,7 @@ async def test_an_idea_becomes_a_script_and_a_checked_shot_list(tmp_path: Path) 
     llm = (
         FakeLlm()
         .answer("Outline", outline)
+        .answer("Told", outline.model_dump(include={"narration", "stakes_line", "turn_line"}))
         .answer("Heard", HEARD)
         .answer("ShotList", {**LIST, "beats": [beat]}, good)
     )

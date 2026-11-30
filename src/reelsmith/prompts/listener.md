@@ -19,7 +19,9 @@ Say what you understood:
   - an ending that does not follow from anything said earlier.
   Leave the list empty when the story can be followed from the first sentence to the last.
 
-Be strict about what is in the words and fair about what is not a fault: an open question
-left for the next part is not unclear if the narration plainly leaves it open.
+Be strict about what is in the words and fair about what is not a fault. List only what
+keeps a listener from following who does what and why. These are not faults: magic that is
+said to work without saying how; a figure of speech whose sense is plain; a question the
+narration plainly leaves open for the next part; a small thing anyone would fill in.
 
 Answer with JSON only.

@@ -58,38 +58,10 @@ Plan in the order of the fields: each one rests on the one before.
 - `planted`: the small detail shown in an early beat that the last beat brings back.
 - `ending`: the last line of the episode in {language}, a statement that changes what the
   viewer thought.
-- `narration`: the whole voiceover in {language}, {words} words, told by one storyteller
-  to one listener as one story, from the opening to the last line, which is `ending` word
-  for word. It tells the beats in their order and adds nothing they do not have. Write it
-  to be heard:
-  - sentences of different lengths: a long one that carries the listener along, then a
-    short one that stops them; never three sentences of the same shape in a row;
-  - joints that lead from one moment to the next, such as «но», «и тогда», «а потом»,
-    «только вот», so the story flows instead of listing facts;
-  - what the hero feels or thinks, said plainly, at the moments that matter, and one
-    concrete detail where it counts: a sound, a number, an object in the hand;
-  - "…" where the voice holds its breath, "—" before a sudden turn, "?" and "!" where it
-    rises;
-  - numbers written as words; no lists, no headings, no stage directions, nothing in
-    brackets: every word is read aloud;
-  - only real words of {language} in their right forms, the way a careful editor writes.
+- `narration`: a first draft of the voiceover in {language}: the beats told in order in a
+  few plain sentences each. A storyteller rewrites it afterwards, so spend your care on the
+  plan above.
+- `stakes_line`, `turn_line`: the sentence of your draft that says what is at stake, and
+  the one where everything changes.
 
-  The listener hears it once, cannot go back, and knows nothing you have not said:
-  - the hero is named within the first three sentences;
-  - the sentence that first names a person, or the next one, says who they are in the
-    words of their `who`. Call a person by one name all the way through; someone the
-    story can do without a name for stays «гость», «сосед», «врач»;
-  - a thing or a rule the story stands on is explained in plain words the moment it
-    appears, in a sentence of its own: what it does and what it costs;
-  - before the first half is over the listener has heard what the hero wants and what it
-    may cost them;
-  - one new thing a sentence, eighteen words at most; two facts are two sentences;
-  - every event has a cause the listener already heard, and nothing is mentioned that
-    does not matter later.
-- `stakes_line`: the one sentence of the narration, copied word for word, that tells the
-  listener what is at stake. It stands in the first two fifths of the narration.
-- `turn_line`: the one sentence of the narration, copied word for word, where everything
-  changes. It stands in the second half.
-
-{example}
 Answer with JSON only.

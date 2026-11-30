@@ -137,6 +137,16 @@ class StandIn:
             }
         )
 
+    def _told(self, _: str) -> str:
+        ep = self.ep
+        return json.dumps(
+            {
+                "narration": " ".join(b.text for b in ep.beats),
+                "stakes_line": ep.beats[0].lines[0],
+                "turn_line": ep.beats[-1].lines[-1],
+            }
+        )
+
     def _heard(self, _: str) -> str:
         hero = self.ep.characters[0].name
         return json.dumps({"hero": hero, "wants": "to live", "danger": "the water", "story": "…"})

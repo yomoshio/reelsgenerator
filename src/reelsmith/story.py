@@ -1,11 +1,11 @@
 """From an idea, a story or a piece of a book to an episode in beats, staged.
 
-The planner tells the story whole first: the premise, whose story it is and what they want,
-the people, the places, the beats and the full voiceover. Code checks that the voiceover
-can be followed by ear, and a listener who gets nothing but the voiceover says what they
-understood; a plan they could not follow is written again. The editor, when there is one,
-fixes the language of the voiceover.
-The cutter splits the voiceover into beats word for word and puts the graphics on the
+The planner plans the story whole first: the premise, whose story it is and what they want,
+the people, the places and the beats. A storyteller writes the full voiceover from the
+plan. Code checks that the voiceover can be followed by ear, and a listener who gets
+nothing but the voiceover says what they understood; a voiceover they could not follow is
+written again. The editor, when there is one, fixes the language of the voiceover. The
+cutter splits the voiceover into beats word for word and puts the graphics on the
 narrator's words; casting turns each person's look into a card the rig draws; the director
 stages every beat with the whole episode in view, so places and the things in them stay
 put. Code checks each draft, and a draft with problems goes back with them."""
@@ -46,6 +46,9 @@ LONG_SENTENCE = 18
 HERO_BY = 3
 STAKES_BY = 0.4
 TURN_FROM = 0.5
+LISTENED = (0.8, 1.2)
+FLOWING, FLOWING_SHARE = 9, 0.15
+STOP, STOP_SHARE = 4, 0.1
 _NUMBERED = re.compile(r"^\s*(\d+)\s*[.)]")
 _KEY = r"^[a-z][a-z0-9_]*$"
 Hex = str
@@ -306,7 +309,8 @@ def unclear(outline: Outline) -> list[str]:
         )
     bare_names = []
     for person in outline.characters:
-        if (at := named(person, told)) is None:
+        # Someone the narrator calls «муж» or «гость» is introduced by that very word.
+        if (at := named(person, told)) is None or person.name.islower():
             continue
         if not _shared(person.who, " ".join(told[at : at + 2]), but=person.name):
             bare_names.append(f"{person.name} («{told[at]}»)")
@@ -330,13 +334,21 @@ def unclear(outline: Outline) -> list[str]:
             "The turn comes in the first half, and nothing after it changes anything. The "
             "moment everything changes belongs to the second half of the narration."
         )
-    if told and words(told[-1]) != words(outline.ending):
-        found.append("The last sentence of the narration is `ending`, word for word.")
     if long := [s for s in told if len(words(s)) > LONG_SENTENCE]:
         starts = "; ".join("«" + " ".join(s.split()[:5]) + "…»" for s in long)
         found.append(
             f"Sentences too long to follow by ear: {starts}. A sentence has at most "
             f"{LONG_SENTENCE} words and brings one new thing; split these."
+        )
+    lengths = [len(words(s)) for s in told]
+    long_ones, stops = sum(n >= FLOWING for n in lengths), sum(n <= STOP for n in lengths)
+    count = len(told)
+    if count >= 6 and (long_ones < FLOWING_SHARE * count or stops < STOP_SHARE * count):
+        found.append(
+            f"The sentences are all of one length: of {len(told)}, {long_ones} have {FLOWING} "
+            f"words or more and {stops} have {STOP} or fewer. Join steps that belong together "
+            "with «и», «но», «потому что», «а когда» into long sentences, a fifth of all or "  # noqa: RUF001
+            "more, and let a few very short ones land as stops."
         )
     return found
 
@@ -582,12 +594,17 @@ async def listen(ctx: Context, outline: Outline) -> Heard:
     return await ctx.llm.json(ctx.settings.planner, system, outline.narration, Heard)
 
 
+class Told(BaseModel):
+    narration: str = Field(description="The whole voiceover, told as one story.")
+    stakes_line: str
+    turn_line: str
+
+
 async def plan(
     ctx: Context, style: Style, source: str, notes: str = ""
 ) -> tuple[Outline, Heard | None, list[str]]:
-    """The episode told whole; planned again while its voiceover runs too long or short or
-    cannot be followed. Gives the best plan, what a listener took from it, and what is
-    left wrong. A plan of the wrong length is not played to the listener."""
+    """The episode planned and then told. Gives the plan with its voiceover, what a listener
+    took from it, and what is left wrong."""
     low, high = style.story.narration_words()
     system = prompt(
         "planner",
@@ -596,24 +613,53 @@ async def plan(
         language=language_name(ctx.settings.language),
         beats=f"{style.story.beats[0]} to {style.story.beats[1]}",
         words=f"{low} to {high}",
-        example=_shown(style.story.example),
     )
     user = source if not notes else f"{source}\n\nNotes on the last plan: {notes}"
+    outline = await ctx.llm.json(ctx.settings.planner, system, user, Outline)
+    return await tell(ctx, style, outline)
 
-    async def judged(said: str) -> tuple[Outline, Heard | None, list[str]]:
-        outline = await ctx.llm.json(ctx.settings.planner, system, said, Outline)
-        if wrong := told_length(outline.narration, style):
-            return outline, None, [wrong]
-        if found := unclear(outline):
-            return outline, None, found
-        heard = await listen(ctx, outline)
-        return outline, heard, misheard(outline, heard)
 
-    best = await judged(user)
+async def tell(
+    ctx: Context, style: Style, outline: Outline
+) -> tuple[Outline, Heard | None, list[str]]:
+    """The voiceover written from the plan by a storyteller, and written again with all
+    that is wrong with it at once: its length, what code finds hard to follow, and what a
+    listener who got nothing but the voiceover did not understand. The draft with the
+    fewest problems is kept. The listener hears only a draft whose length is near enough."""
+    low, high = style.story.narration_words()
+    system = prompt(
+        "teller",
+        seconds=f"{style.story.seconds[0]} to {style.story.seconds[1]}",
+        brief=style.story.brief,
+        language=language_name(ctx.settings.language),
+        aim=round(low + 0.75 * (high - low)),
+        low=low,
+        high=high,
+        example=_shown(style.story.example),
+    )
+    plan_text = outline.brief()
+
+    async def judged(notes: str) -> tuple[Outline, Heard | None, list[str]]:
+        told = await ctx.llm.json(ctx.settings.planner, system, plan_text + notes, Told)
+        last = sentence_list(told.narration)[-1:]
+        draft = outline.model_copy(update={**told.model_dump(), "ending": " ".join(last)})
+        length = told_length(draft.narration, style)
+        found = [length] if length else []
+        found += unclear(draft)
+        heard = None
+        if LISTENED[0] * low <= len(words(draft.narration)) <= LISTENED[1] * high:
+            heard = await listen(ctx, draft)
+            found += misheard(draft, heard)
+        return draft, heard, found
+
+    best = await judged("")
     for _ in range(ctx.settings.rewrites):
         if not best[2]:
             break
-        again = await judged(f"{user}\n\nThe last plan was off: {' '.join(best[2])}")
+        again = await judged(
+            f"\n\nYour last narration:\n{best[0].narration}\n\n"
+            f"Write it again and fix all of this: {' '.join(best[2])}"
+        )
         if len(again[2]) <= len(best[2]):
             best = again
     return best
