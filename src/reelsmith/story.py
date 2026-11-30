@@ -47,7 +47,7 @@ HERO_BY = 3
 STAKES_BY = 0.4
 TURN_FROM = 0.5
 LISTENED = (0.8, 1.2)
-FLOWING, FLOWING_SHARE = 9, 0.15
+FLOWING, FLOWING_SHARE, FLOWING_MOST = 9, 0.15, 0.5
 STOP, STOP_SHARE = 4, 0.1
 _NUMBERED = re.compile(r"^\s*(\d+)\s*[.)]")
 _KEY = r"^[a-z][a-z0-9_]*$"
@@ -309,8 +309,11 @@ def unclear(outline: Outline) -> list[str]:
         )
     bare_names = []
     for person in outline.characters:
-        # Someone the narrator calls «муж» or «гость» is introduced by that very word.
-        if (at := named(person, told)) is None or person.name.islower():
+        # Someone the narrator calls «муж», «гость» or «Мать» is introduced by that very word.
+        plain = person.name.islower() or all(
+            any(alike(n, w) for w in words(person.who)) for n in words(person.name)
+        )
+        if (at := named(person, told)) is None or plain:
             continue
         if not _shared(person.who, " ".join(told[at : at + 2]), but=person.name):
             bare_names.append(f"{person.name} («{told[at]}»)")
@@ -343,12 +346,14 @@ def unclear(outline: Outline) -> list[str]:
     lengths = [len(words(s)) for s in told]
     long_ones, stops = sum(n >= FLOWING for n in lengths), sum(n <= STOP for n in lengths)
     count = len(told)
-    if count >= 6 and (long_ones < FLOWING_SHARE * count or stops < STOP_SHARE * count):
+    need_long, most_long = round(FLOWING_SHARE * count), round(FLOWING_MOST * count)
+    need_stops = round(STOP_SHARE * count)
+    if count >= 6 and (not need_long <= long_ones <= most_long or stops < need_stops):
         found.append(
-            f"The sentences are all of one length: of {len(told)}, {long_ones} have {FLOWING} "
-            f"words or more and {stops} have {STOP} or fewer. Join steps that belong together "
-            "with «и», «но», «потому что», «а когда» into long sentences, a fifth of all or "  # noqa: RUF001
-            "more, and let a few very short ones land as stops."
+            f"The rhythm is flat. Of {count} sentences, {long_ones} have {FLOWING} words or more "
+            f"({need_long} to {most_long} are right) and {stops} have {STOP} words or fewer (at "
+            f"least {need_stops} are needed). The rest have five to eight words. A stop is a "
+            "sentence like «Пусто.», «Он ждал.», «И тогда всё изменилось.»"
         )
     return found
 

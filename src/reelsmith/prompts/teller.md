@@ -13,10 +13,9 @@ beats more fully, never by inventing.
 
 Write it to be heard:
 - open on a question or a moment that makes the listener need the answer;
-- sentences of different lengths: a long one of nine to eighteen words that carries the
-  listener along, then one of two to four words that stops them. A fifth of the sentences
-  or more are long, and a tenth or more are such stops. Never three of the same shape in
-  a row;
+- a rhythm of three kinds of sentence: most have five to eight words; about a fifth are
+  long, nine to eighteen words, and carry the listener along; about a tenth are stops of
+  two to four words, such as «Пусто.» or «Он ждал.». Never three of the same kind in a row;
 - joints that lead from one moment to the next, such as «но», «и тогда», «а потом»,
   «только вот», so the story flows instead of listing facts;
 - one concrete detail where it counts: a sound, a number, an object in the hand;

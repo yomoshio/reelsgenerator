@@ -132,8 +132,8 @@ def test_a_long_sentence_and_a_chopped_narration_are_reported() -> None:
     assert any("too long to follow" in p for p in found)
     chopped = "Мистер Уайт, хозяин дома, встал. " + "Он шёл. " * 8
     found = story.unclear(_paw(narration=chopped))
-    assert any("all of one length" in p for p in found)
-    assert not any("one length" in p for p in story.unclear(_outline(_golden())))
+    assert any("rhythm is flat" in p for p in found)
+    assert not any("rhythm" in p for p in story.unclear(_outline(_golden())))
 
 
 def test_what_the_listener_missed_goes_back_to_the_planner() -> None:
